@@ -1,0 +1,14 @@
+DELETE http://localhost:3001/api/persons/8917732.858611938
+
+
+###
+GET http://localhost:3001/api/persons/5
+
+###
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Donald Knuth_2",
+  "number": "1-635-1372388"
+}
