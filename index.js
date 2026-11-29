@@ -61,9 +61,7 @@ let persons = [
 const infoString = `<p>Phone book has info for ${persons.length} people</p>
                      <p>${new Date()}</p>`
 
-app.get('/', (request, response) => {
-  response.json(persons)
-})
+
 
 app.get('/api/persons', (request, response) => {
   response.json(persons)
