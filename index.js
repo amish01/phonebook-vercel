@@ -1,13 +1,17 @@
 const express = require('express')
 const app = express()
 const morgan = require('morgan')
+const cors = require('cors')
 
 app.use(express.json())
+app.use(cors())
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
+app.use(express.static('dist'))
 
 morgan.token('body', function getbodyString (req) {
   return JSON.stringify(req.body)
 })
+ 
 
 
 let persons = [
@@ -45,6 +49,11 @@ let persons = [
     "id": "7",
     "name": "Alan3 Turing3", 
     "number": "50-25-6574423"
+  },
+  { 
+    "id": "8",
+    "name": "Aminu Abubakar", 
+    "number": "20-25-648899999"
   }
 
 
@@ -66,30 +75,32 @@ app.get('/api/persons/:id', (request, response) => {
   if(person){
     response.json(person)
   }else{
-    response.status(404).send(`<p>Person not found</p>`)
+    response.status(404).send(`<p>Resource not found</p>`)
   }  
 })
 
 app.delete('/api/persons/:id', (request, response) => {
   const id = request.params.id
+  console.log(id)
   const person = persons.find(p => p.id === id)
+  console.log(person)
   if(person){
     persons = persons.filter(p => p.id !== id)
-    response.status(204)
+    response.status(204).send()
   }else{
-    response.status(404).send(`<p>${person.name} has already been removed</p>`)
+    response.status(404).end()
   }  
 })
 
 app.post('/api/persons', (request, response) => {
   const body = request.body
-  const duplicateName = persons.some(p => p.name === request.body.name)
+  const duplicateName = persons.some(p => p.name === body.name)
   if (!(body.name && body.number)) {
     return response.status(400).json({ 
       error: 'Some content missing or name already exists in phonebook' 
     })
   }else if (duplicateName) {
-    response.status(400).json({error: 'Name in phonebook must be unique'})
+    response.status(400).json({error: `${body.name} in phonebook must be unique`})
   }
 
   const person = {
@@ -108,7 +119,8 @@ app.post('/api/persons', (request, response) => {
 
 
 
-const PORT = 3001
+//const PORT = 3001
+const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
