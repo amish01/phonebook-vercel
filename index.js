@@ -61,10 +61,10 @@ let persons = [
 const infoString = `<p>Phone book has info for ${persons.length} people</p>
                      <p>${new Date()}</p>`
 
-app.get('/', (request, response) => {
-  response.send(public/index.html)
-  //res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
-})
+// app.get('/', (request, response) => {
+//   response.send(public/index.html)
+//   //res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
+// })
 
 app.get('/api/persons', (request, response) => {
   response.json(persons)
