@@ -1,12 +1,9 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/api/persons(.*)",
-      "destination": "index.js"
+      "src": "/",
+      "dest": "/index.html"
     },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "index.html"
-    }
+    { "src": "/api(/.)*", "dest": "index.js" }
   ]
 }
